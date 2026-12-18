@@ -1,4 +1,5 @@
-"""Remet à jour les versions des cartes et la liste « Sorti de la forge » du README.
+"""Remet à jour les versions des cartes et le tableau « Sorti de la forge » du README :
+la dernière version de chaque projet, avec un lien vers toutes les autres.
 
 Lancé chaque jour par .github/workflows/actualiser.yml, sans dépendance : il lit les
 releases publiques de forgelab-dev par l'API de GitHub (avec GITHUB_TOKEN s'il est là).
@@ -20,8 +21,6 @@ PRODUITS = {
     "lfa-forgenet": ("ForgeNet", "carte-forgenet.svg"),
     "lucid_core_flutter": ("lucid_core_flutter", "carte-lucid-core.svg"),
 }
-NOMBRE = 5
-PAR_PROJET = 3  # pour que chaque projet ait sa place dans la liste
 
 
 def api(chemin):
@@ -48,7 +47,7 @@ def remplacer(texte, ident, valeur):
 toutes = []
 for depot, (nom, carte) in PRODUITS.items():
     liste = releases(depot)
-    toutes += [(r, nom) for r in liste[:PAR_PROJET]]
+    toutes += [(r, nom) for r in liste[:1]]
     if not liste:
         continue
     derniere = liste[0]
@@ -59,11 +58,15 @@ for depot, (nom, carte) in PRODUITS.items():
     svg = remplacer(svg, "statut", f"{statut} · {date_fr(derniere['published_at'])}")
     chemin.write_text(svg)
 
-toutes.sort(key=lambda x: x[0]["published_at"], reverse=True)
-lignes = ["| Date | Projet | Version |", "| --- | --- | --- |"]
-for r, nom in toutes[:NOMBRE]:
-    etat = " (alpha)" if r["prerelease"] else ""
-    lignes.append(f"| {date_fr(r['published_at'])} | {nom} | [{r['tag_name']}]({r['html_url']}){etat} |")
+lignes = ["| Projet | Dernière version | Date | Historique |", "| --- | --- | --- | --- |"]
+for depot, (nom, _) in PRODUITS.items():
+    derniere = next((r for r, n in toutes if n == nom), None)
+    if not derniere:
+        continue
+    etat = " (alpha)" if derniere["prerelease"] else ""
+    lignes.append(f"| {nom} | [{derniere['tag_name']}]({derniere['html_url']}){etat} "
+                  f"| {date_fr(derniere['published_at'])} "
+                  f"| [Toutes les versions](https://github.com/{ORG}/{depot}/releases) |")
 
 readme = RACINE / "README.md"
 texte = readme.read_text()
