@@ -1,0 +1,31 @@
+# Chaque jour, remet à jour les versions des cartes et « Sorti de la forge »,
+# puis enregistre le changement s'il y en a un.
+name: Actualiser le profil
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualiser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire les dernières versions
+        run: python3 outils/actualiser.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Enregistrer s'il y a du nouveau
+        run: |
+          if git diff --quiet; then
+            echo "Rien de nouveau."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Versions à jour"
+          git push
