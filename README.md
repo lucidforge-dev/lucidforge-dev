@@ -33,7 +33,7 @@ ForgeNet est en alpha : à essayer sur un serveur de test, pas encore en product
 
 | Projet | Dernière version | Date | Historique |
 | --- | --- | --- | --- |
-| ForgeNet | [v0.18.0](https://github.com/forgelab-dev/lfa-forgenet/releases/tag/v0.18.0) (alpha) | 26/12/2026 | [Toutes les versions](https://github.com/forgelab-dev/lfa-forgenet/releases) |
+| ForgeNet | [v0.19.0](https://github.com/forgelab-dev/lfa-forgenet/releases/tag/v0.19.0) (alpha) | 01/01/2027 | [Toutes les versions](https://github.com/forgelab-dev/lfa-forgenet/releases) |
 | lucid_core_flutter | [v0.10.0](https://github.com/forgelab-dev/lucid_core_flutter/releases/tag/v0.10.0) | 12/11/2026 | [Toutes les versions](https://github.com/forgelab-dev/lucid_core_flutter/releases) |
 
 <!-- /forge:sorties -->
